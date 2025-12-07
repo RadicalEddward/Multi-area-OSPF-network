@@ -22,7 +22,7 @@ Here we will have 3-4 routers in a multi-access segment, and will manually confi
 
 ### Area 3
 
-Will contain just one router, and be configured as a totally stub area.
+Will contain just one router, and be configured as a stub area.
 
 ## What I will implement 
 
