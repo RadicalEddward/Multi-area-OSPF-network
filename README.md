@@ -36,11 +36,11 @@ Will contain two routers, with one being an ASBR that redistributes an external 
 
 ### Topology initial sketch
 
-![Local Image](./images/topology design.png)
+![Local Image](./images/topology_design.png)
 
 ### Packet tracer final design
 
-![Local Image](./images/Packet tracer final.png)
+![Local Image](./images/packet_tracer_final.png)
 
 
 ## Configuration (samples)
@@ -77,9 +77,9 @@ router ospf 1
 
 ### Ping commands to test connectivity (from R7 + R9)
 
-![Local Image](./images/Pings from R7.png)
+![Local Image](./images/pings_from_R7.png)
 
-![Local Image](./images/Pings from R9.png)
+![Local Image](./images/pings_from_R9.png)
 
 ### R1 routing table
 
