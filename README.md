@@ -4,7 +4,7 @@ In this project I design a multi-area OSPF topology and then implement it in Cis
 * Area 0: Backbone; contains HQ and Internet edge
 * Area 1: Data Center area
 * Area 2: Branch area (multi-acess-segment)
-* Area 3: small remote branch (stub area)
+* Area 3: small remote branch (contains ASBR that redistributes external route))
 
 ## Topology
 
@@ -22,12 +22,11 @@ Here we will have 3-4 routers in a multi-access segment, and will manually confi
 
 ### Area 3
 
-Will contain just one router, and be configured as a stub area.
+Will contain two routers, with one being an ASBR that redistributes an external (static) route into the network.
 
 ## What I will implement 
 
 * route redistribution
 * route summarization on ABRs
-* ABR roles
+* ABR and ASBR configuration
 * Multi-area design
-* stub area configuration
