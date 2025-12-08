@@ -47,6 +47,7 @@ Will contain two routers, with one being an ASBR that redistributes an external 
 
 ### R1 (Internet Edge Router in Area 0)
 
+```
 ip route 0.0.0.0 0.0.0.0 201.3.102.1 
 
 router ospf 1
@@ -54,9 +55,11 @@ router ospf 1
  passive-interface Loopback0
  network 10.0.0.0 0.0.255.255 area 0
  default-information originate
+```
 
 ### R2 (ABR using manual summarization)
 
+```
 router ospf 1
  log-adjacency-changes
  area 0 range 10.0.0.0 255.255.0.0
@@ -64,14 +67,17 @@ router ospf 1
  passive-interface Loopback0
  network 10.0.0.0 0.0.255.255 area 0
  network 10.3.0.0 0.0.255.255 area 3
+```
 
 ### R10 (ASBR redistributing connected route)
 
+```
 router ospf 1
  log-adjacency-changes
  redistribute connected subnets 
  passive-interface Loopback0
  network 10.3.0.0 0.0.255.255 area 3
+```
 
 ## Verification (samples)
 
@@ -83,6 +89,7 @@ router ospf 1
 
 ### R1 routing table
 
+```
 Gateway of last resort is 201.3.102.1 to network 0.0.0.0
 
      10.0.0.0/8 is variably subnetted, 7 subnets, 3 masks
@@ -98,9 +105,11 @@ O E2 192.168.0.0/24 [110/20] via 10.0.0.2, 00:18:19, GigabitEthernet0/1
 C       201.3.102.0/30 is directly connected, GigabitEthernet0/0
 L       201.3.102.2/32 is directly connected, GigabitEthernet0/0
 S*   0.0.0.0/0 [1/0] via 201.3.102.1
+```
 
 ### R5 routing table
 
+```
 Gateway of last resort is 10.1.0.1 to network 0.0.0.0
 
      10.0.0.0/8 is variably subnetted, 7 subnets, 3 masks
@@ -113,3 +122,4 @@ C       10.255.1.5/32 is directly connected, Loopback0
 O E2    10.255.3.10/32 [110/20] via 10.1.0.1, 00:18:58, GigabitEthernet0/0
 O E2 192.168.0.0/24 [110/20] via 10.1.0.1, 00:18:58, GigabitEthernet0/0
 O*E2 0.0.0.0/0 [110/1] via 10.1.0.1, 00:41:33, GigabitEthernet0/0
+```
